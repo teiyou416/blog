@@ -3,7 +3,7 @@ secondary_name: "YE"
 navbar_name: "CHENG YE"
 
 positions:
-- logo: /assets/images/badges/cfc.jpg # Logo is optional
+- logo: /assets/images/badges/cfc.png # Logo is optional
 
   name: A CFC@LDN Fan
   ja:
@@ -35,9 +35,11 @@ short_bio: >-
 
    </p>
   <p>
-   My research interests lie broadly in the Federated Learning, Blockchain and AI security.
+   My research interests lie broadly in AGENT Harness, Blockchain and AI Safety.
+   I am passionate about developing AI agents and agent applications, and I enjoy contributing pull requests to open-source projects.
    I am also interested in climbing, football, and working out.
    </p>
+  <p lang="ja"><strong>現在、冬季インターンシップの機会を探しています。ご興味をお持ちの方は、お気軽にご連絡ください。</strong></p>
 portrait_url: /assets/images/photos/cy.jpeg
 
 # Translations of the fields above. Anything missing here falls back to the English value.
@@ -55,9 +57,11 @@ ja:
      <a href="https://www.kansai-u.ac.jp/ordist/staff/data/id015207.html">安達直世</a>准教授です。
     </p>
     <p>
-     研究分野は主に連合学習（Federated Learning）、ブロックチェーン、AI セキュリティです。
+     研究分野は主に AGENT Harness、ブロックチェーン、AI Safety です。
+     AI エージェントおよびエージェントアプリケーションの開発に熱心に取り組んでおり、オープンソースプロジェクトへの PR による貢献も積極的に行っています。
      趣味はクライミング、サッカー、筋トレです。
     </p>
+    <p lang="ja"><strong>現在、冬季インターンシップの機会を探しています。ご興味をお持ちの方は、お気軽にご連絡ください。</strong></p>
 zh:
   primary_name: "程烨"
   secondary_name: "CHENG YE"
@@ -72,9 +76,11 @@ zh:
      <a href="https://www.kansai-u.ac.jp/ordist/staff/data/id015207.html">Adachi Naotoshi</a> 副教授。
     </p>
     <p>
-     我的研究兴趣主要包括联邦学习、区块链和 AI 安全。
+     我的研究兴趣主要包括 AGENT Harness、区块链和 AI Safety。
+     我热心于 AGENT 以及 AGENT Application 的开发，并且热衷于为一些开源项目贡献 PR。
      业余时间喜欢攀岩、足球和健身。
     </p>
+    <p lang="ja"><strong>現在、冬季インターンシップの機会を探しています。ご興味をお持ちの方は、お気軽にご連絡ください。</strong></p>
 
 education:
 - name: Kyoto University 

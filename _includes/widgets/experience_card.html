@@ -17,6 +17,9 @@
             </ul>
         </section>
         {% endif %}
+        {% if key == 'language' and site.data.projects and site.data.projects.size > 0 %}
+        {% include widgets/projects_card.html %}
+        {% endif %}
         {% endfor %}
     </div>
 </section>

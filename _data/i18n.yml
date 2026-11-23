@@ -23,6 +23,7 @@ en:
   updated_date_format: "%b %Y"
   news_date_format: "%b %d"
   about_me: About me
+  projects: Projects
   contact_profiles: Contact & profiles
   on_this_page: On this page
   background: Background
@@ -53,6 +54,7 @@ ja:
   updated_date_format: "%Y年%-m月"
   news_date_format: "%-m月%-d日"
   about_me: 自己紹介
+  projects: プロジェクト
   contact_profiles: 連絡先・プロフィール
   on_this_page: このページの内容
   background: 経歴
@@ -83,6 +85,7 @@ zh:
   updated_date_format: "%Y年%-m月"
   news_date_format: "%-m月%-d日"
   about_me: 关于我
+  projects: 个人项目
   contact_profiles: 联系方式
   on_this_page: 本页目录
   background: 个人经历
