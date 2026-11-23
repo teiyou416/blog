@@ -23,6 +23,10 @@ markdown: kramdown
 # The following items will not be processed, by default. Create a custom list
 # to override the default setting.
 exclude:
+  - _design
+  - scripts
+  - README.md
+  - .bundle
   - Gemfile
   - Gemfile.lock
   - node_modules
@@ -38,3 +42,4 @@ collections:
   - publications
   - news
   - showcase
+  - posts

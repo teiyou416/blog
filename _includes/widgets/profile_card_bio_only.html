@@ -1,0 +1,5 @@
+{% include i18n.html %}
+<section id="about" class="classic-section" aria-labelledby="about-heading">
+    <h2 id="about-heading" class="classic-section-heading"><img class="classic-icon" src="{{ '/assets/images/classic/icons/32/tree-0.png' | relative_url }}" alt="" width="32" height="32">{{ t.about_me }}</h2>
+    <div class="text-profile-bio" {% if site.data.profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>{{ profile_t.short_bio | default: site.data.profile.short_bio }}</div>
+</section>

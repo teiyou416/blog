@@ -1,3 +1,4 @@
+{% include i18n.html %}
 <div id="ghpages-domain-debug-message" class="row mt-3 d-none">
     <div class="col">
         <div class="alert alert-warning my-0" role="alert">
@@ -12,7 +13,8 @@
 </div>
 
 <script>
-striped_pathname = location.pathname.replace(/\/+$/, "").replace(/{{ t.url_prefix | replace: "/", "\/" }}$/, "");
+// Translated homepages live under a language prefix (e.g. /ja), which is not part of the baseurl.
+striped_pathname = location.pathname.replace(/\/+$/, "").replace(/\/index\.html$/, "").replace(/\/+$/, "").replace(/{{ t.url_prefix | replace: "/", "\/" }}$/, "");
 document.querySelectorAll(".repo-name-text").forEach(function(element){
     element.textContent = striped_pathname.replace("/", "");
 });

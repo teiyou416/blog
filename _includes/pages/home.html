@@ -1,24 +1,30 @@
 {% include i18n.html %}
-{% include widgets/profile_card.html %}
+<div class="classic-home-grid">
+    <aside class="classic-profile-rail" aria-label="{{ t.contact_profiles }}">
+        {% include widgets/profile_card_mini.html %}
+    </aside>
+    <div class="classic-document classic-home-document">
 
-{% include widgets/debug_repo_name.html %}
+        {% include widgets/profile_card_bio_only.html %}
 
-{% include widgets/debug_url.html %}
+        <!-- Debugging widgets -->
+        {% include widgets/debug_repo_name.html %}
+        {% include widgets/debug_url.html %}
 
-{% include widgets/language_card.html %}
-{% if site.data.display.homepage.show_news %}
-    {% assign count_news = site.news | size %}
-    {% if count_news > 0 %}
+        {% if site.data.display.homepage.show_experience %}
+            {% include widgets/experience_card.html %}
+        {% endif %}
+
+        {% if site.data.display.homepage.show_news %}
+        {% assign count_news = site.news | size %}
+        {% if count_news > 0 %}
         {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-    {% endif %}
-{% endif %}
+        {% endif %}
+        {% endif %}
 
-{% if site.data.display.homepage.show_selected_publications %}
-    {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-    {% capture pubs_title %}<i class="fas fa-star"></i> {{ t.selected_publications }}{% endcapture %}
-    {% 
-        include widgets/publication_card.html 
-        publications=pubs
-        title=pubs_title
-    %}
-{% endif %}
+        {% if site.data.display.homepage.show_selected_publications %}
+        {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
+        {% include widgets/publication_card.html publications=pubs title=t.selected_publications %}
+        {% endif %}
+    </div>
+</div>

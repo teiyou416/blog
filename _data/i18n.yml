@@ -22,6 +22,14 @@ en:
   last_updated: "Last updated:"
   updated_date_format: "%b %Y"
   news_date_format: "%b %d"
+  about_me: About me
+  contact_profiles: Contact & profiles
+  on_this_page: On this page
+  background: Background
+  by_year: By year
+  eyebrow: Academic homepage
+  skip_to_content: Skip to content
+  languages: Languages
 
 ja:
   label: 日本語
@@ -44,6 +52,14 @@ ja:
   last_updated: "最終更新："
   updated_date_format: "%Y年%-m月"
   news_date_format: "%-m月%-d日"
+  about_me: 自己紹介
+  contact_profiles: 連絡先・プロフィール
+  on_this_page: このページの内容
+  background: 経歴
+  by_year: 年別
+  eyebrow: 個人ホームページ
+  skip_to_content: 本文へスキップ
+  languages: 言語切替
 
 zh:
   label: 中文
@@ -66,3 +82,11 @@ zh:
   last_updated: "最后更新："
   updated_date_format: "%Y年%-m月"
   news_date_format: "%-m月%-d日"
+  about_me: 关于我
+  contact_profiles: 联系方式
+  on_this_page: 本页目录
+  background: 个人经历
+  by_year: 按年份
+  eyebrow: 个人主页
+  skip_to_content: 跳到正文
+  languages: 切换语言
