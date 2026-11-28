@@ -1,0 +1,13 @@
+{% assign target = page.redirect_to | relative_url %}
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+    <meta charset="utf-8">
+    <title>{{ page.title | escape }}</title>
+    <link rel="canonical" href="{{ page.redirect_to | absolute_url | escape }}">
+    <meta http-equiv="refresh" content="0; url={{ target | escape }}">
+</head>
+<body>
+    <a href="{{ target | escape }}">{{ page.title | escape }}</a>
+</body>
+</html>
