@@ -1,0 +1,53 @@
+# Projects shown on the /projects/ page (left: cover image, right: title + description).
+# Fields: name, url, tags, description, cover (optional; falls back to a generated pattern),
+#         links (optional extra buttons), and per-language overrides under `ja:` / `zh:`.
+- name: hackmd.vim
+  url: https://github.com/teiyou416/hackmd.vim
+  tags: [Vim Plugin, Vim Script]
+  description: Vim plugin for editing Markdown locally and syncing notes with HackMD through hackmd-cli.
+  ja:
+    description: Markdown をローカルで編集し、hackmd-cli 経由で HackMD とノートを同期する Vim プラグイン。
+  zh:
+    description: 在本地编辑 Markdown，并通过 hackmd-cli 与 HackMD 同步笔记的 Vim 插件。
+- name: ABC Harness
+  url: https://github.com/teiyou416/abc-harness
+  tags: [Agent, Python]
+  description: A command-line assistant for blockchain simulation research.
+  ja:
+    description: ブロックチェーンシミュレーション研究のためのコマンドラインアシスタント。
+  zh:
+    description: 面向区块链仿真研究的命令行助手。
+- name: Graze
+  url: https://github.com/teiyou416/Graze
+  cover: /assets/images/projects/graze.png
+  tags: [Agent, TypeScript]
+  description: Spend the rest of your subscription quota where it matters before it resets. Checks your remaining quota, time until reset and open herdr workspaces, then asks an AI what to work on now, leave unattended, or wrap up.
+  ja:
+    description: リセット前にサブスクリプションの残りクォータを有効に使うためのツール。残りクォータ、リセットまでの時間、開いている herdr ワークスペースを確認し、今取り組むべきこと・放置してよいこと・切り上げるべきことを AI に尋ねます。
+  zh:
+    description: 在订阅额度重置之前，把剩余额度用在最值得的地方。它会检查剩余额度、距离重置的时间和已打开的 herdr 工作区，再让 AI 判断现在该做什么、哪些可以放着不管、哪些该收尾。
+- name: herdr-agent-logos
+  url: https://github.com/teiyou416/herdr-agent-logos
+  cover: /assets/images/projects/herdr-agent-logos.png
+  tags: [Shell, Terminal]
+  description: Vendor logos in front of agent names in the herdr sidebar, so you can tell Claude from Codex at a glance. One bash script, no background process.
+  ja:
+    description: herdr のサイドバーでエージェント名の前にベンダーのロゴを表示し、Claude と Codex を一目で区別できるようにします。bash スクリプト 1 本で、常駐プロセスはありません。
+  zh:
+    description: 在 herdr 侧边栏的 agent 名称前显示厂商 logo，一眼分清 Claude 和 Codex。只有一个 bash 脚本，无常驻进程。
+- name: mogumogu
+  url: https://mogumogu.teiyou416.ninja/login
+  tags: [Agent, Web Application]
+  description: An agent-powered web application.
+  ja:
+    description: エージェントを活用した Web アプリケーション。
+  zh:
+    description: 由 agent 驱动的 Web 应用。
+- name: simblock_go
+  url: https://github.com/teiyou416/simblock_go
+  tags: [Blockchain, Go]
+  description: A Go port of SimBlock, the blockchain network simulator, configurable through a YAML file or command-line flags.
+  ja:
+    description: ブロックチェーンネットワークシミュレータ SimBlock の Go 版。YAML ファイルまたはコマンドラインオプションで設定できます。
+  zh:
+    description: 区块链网络模拟器 SimBlock 的 Go 语言版本，可通过 YAML 文件或命令行参数配置。

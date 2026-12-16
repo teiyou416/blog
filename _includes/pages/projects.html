@@ -1,0 +1,5 @@
+{% include i18n.html %}
+<div class="classic-document">
+    <h1 class="classic-section-heading"><img class="classic-icon" src="{{ '/assets/images/classic/icons/32/paint_file-2.png' | relative_url }}" alt="" width="32" height="32">{{ t.nav.Projects }}</h1>
+    {% for item in site.data.github_projects %}{% include widgets/project_item.html item=item hide_bottom_border=forloop.last %}{% endfor %}
+</div>

@@ -9,6 +9,7 @@ en:
   nav:
     Home: Home
     Publications: Publications
+    Projects: Projects
   education: Education
   experience: Experience
   language: Language
@@ -31,6 +32,7 @@ en:
   eyebrow: Academic homepage
   skip_to_content: Skip to content
   languages: Languages
+  visit_site: Visit site
 
 ja:
   label: 日本語
@@ -40,6 +42,7 @@ ja:
   nav:
     Home: ホーム
     Publications: 業績
+    Projects: プロジェクト
   education: 学歴
   experience: 職歴
   language: 言語
@@ -62,6 +65,7 @@ ja:
   eyebrow: 個人ホームページ
   skip_to_content: 本文へスキップ
   languages: 言語切替
+  visit_site: サイトを開く
 
 zh:
   label: 中文
@@ -71,6 +75,7 @@ zh:
   nav:
     Home: 主页
     Publications: 论文
+    Projects: 项目
   education: 教育经历
   experience: 工作经历
   language: 语言
@@ -93,3 +98,4 @@ zh:
   eyebrow: 个人主页
   skip_to_content: 跳到正文
   languages: 切换语言
+  visit_site: 访问网站
