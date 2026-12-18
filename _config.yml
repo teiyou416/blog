@@ -24,7 +24,6 @@ markdown: kramdown
 # to override the default setting.
 exclude:
   - _design
-  - agent
   - scripts
   - README.md
   - .bundle
@@ -45,9 +44,10 @@ collections:
   - showcase
   - posts
 
-# Homepage agent (the terminal above "About me"). The backend lives in agent/.
+# Homepage agent (the terminal above "About me"), built with termfolio:
+# https://github.com/teiyou416/termfolio
 # `endpoint` is used in production builds (same origin, proxied by nginx);
-# `dev_endpoint` is used by `jekyll serve` together with `go run ./agent`.
+# `dev_endpoint` is used by `jekyll serve` together with `npm start` in termfolio's server/.
 agent:
   enabled: true
   name: CY Agent

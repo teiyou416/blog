@@ -1,42 +1,28 @@
 {% include i18n.html %}
 {%- comment -%}
-Terminal-style agent above "About me". Questions, and the /projects and /experience
-commands, are answered by the backend in agent/ (see agent/README.md); /help and /contact
-are answered in the browser from the JSON below.
-Behaviour lives in assets/js/agent.js, styles in assets/css/agent.css.
+Terminal-style agent above "About me": the <term-folio> element from termfolio
+(https://github.com/teiyou416/termfolio). assets/js/termfolio.js is a copy of that
+project's widget/termfolio.js; the backend runs on the server from /opt/termfolio
+and answers from /llms.txt. The Win9x frame is assets/css/agent.css. Texts come from the `agent` map in _data/i18n.yml.
 {%- endcomment -%}
 {%- assign p = site.data.profile -%}
 {%- assign a = t.agent -%}
 {%- assign owner = profile_t.navbar_name | default: p.navbar_name -%}
 {%- if jekyll.environment == 'production' -%}{%- assign agent_endpoint = site.agent.endpoint -%}{%- else -%}{%- assign agent_endpoint = site.agent.dev_endpoint -%}{%- endif -%}
-<div class="agent-window" id="agent" data-endpoint="{{ agent_endpoint }}" data-lang="{{ lang }}" data-max-input="500">
-    <div class="agent-titlebar">
-        <span class="agent-titlebar-text">{{ a.window_title | replace: '[name]', site.agent.name | escape }}</span>
-        <span class="agent-titlebar-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
-    </div>
-    <div class="agent-screen">
-        <div class="agent-log" role="log" aria-live="polite" tabindex="0">
-            <div class="agent-welcome">
-                <div><span class="agent-accent">✻</span> {{ a.welcome | replace: '[name]', site.agent.name | escape }}</div>
-                <div class="agent-dim">{{ a.intro | replace: '[owner]', owner | escape }}</div>
-            </div>
-        </div>
-        <ul class="agent-menu" role="listbox" hidden></ul>
-        <form class="agent-prompt" autocomplete="off">
-            <span class="agent-prompt-mark" aria-hidden="true">&gt;</span>
-            <input class="agent-input" type="text" maxlength="500" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="{{ a.placeholder | escape }}" aria-label="{{ a.input_label | escape }}">
-        </form>
-        <div class="agent-hint agent-dim">{{ a.hint | escape }}</div>
-    </div>
-    <script type="application/json" class="agent-data">
+<term-folio class="agent-terminal" endpoint="{{ agent_endpoint }}" lang="{{ lang }}" name="{{ site.agent.name | escape }}" owner="{{ owner | escape }}">
+    <span slot="titlebar" class="agent-titlebar-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+    <script type="application/json">
     {
         "strings": {{ a | jsonify }},
-        "owner": {{ owner | jsonify }},
-        "contact": [
-            {%- if p.email -%}{"label": {{ a.email | jsonify }}, "text": {{ p.email | replace: '@', '(at)' | jsonify }}, "url": {{ p.email | prepend: 'mailto:' | jsonify }}}{%- endif -%}
-            {%- if p.github -%},{"label": "GitHub", "text": {{ p.github | strip | prepend: 'github.com/' | jsonify }}, "url": {{ p.github | strip | prepend: 'https://github.com/' | jsonify }}}{%- endif -%}
-            {%- if p.linkedin -%},{"label": "LinkedIn", "text": {{ p.linkedin | strip | prepend: 'linkedin.com/in/' | jsonify }}, "url": {{ p.linkedin | strip | prepend: 'https://www.linkedin.com/in/' | jsonify }}}{%- endif -%}
+        "commands": [
+            {"name": "/projects", "description": {{ a.cmd_projects | jsonify }}, "prompt": {{ a.prompt_projects | replace: '[owner]', owner | jsonify }}},
+            {"name": "/experience", "description": {{ a.cmd_experience | jsonify }}, "prompt": {{ a.prompt_experience | replace: '[owner]', owner | jsonify }}},
+            {"name": "/contact", "description": {{ a.cmd_contact | jsonify }}, "links": [
+                {%- if p.email -%}{"label": {{ a.email | jsonify }}, "text": {{ p.email | replace: '@', '(at)' | jsonify }}, "url": {{ p.email | prepend: 'mailto:' | jsonify }}}{%- endif -%}
+                {%- if p.github -%},{"label": "GitHub", "text": {{ p.github | strip | prepend: 'github.com/' | jsonify }}, "url": {{ p.github | strip | prepend: 'https://github.com/' | jsonify }}}{%- endif -%}
+                {%- if p.linkedin -%},{"label": "LinkedIn", "text": {{ p.linkedin | strip | prepend: 'linkedin.com/in/' | jsonify }}, "url": {{ p.linkedin | strip | prepend: 'https://www.linkedin.com/in/' | jsonify }}}{%- endif -%}
+            ]}
         ]
     }
     </script>
-</div>
+</term-folio>

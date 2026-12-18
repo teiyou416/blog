@@ -4,7 +4,7 @@ permalink: /llms.txt
 ---
 {%- comment -%}
 Plain-text summary of the whole site. It is the knowledge base of the homepage agent
-(agent/ reads the built file from disk) and doubles as an llms.txt for other tools.
+(the termfolio backend fetches the published file) and doubles as an llms.txt for other tools.
 Everything here is generated from _data, _news and _publications: edit those, not this file.
 {%- endcomment -%}
 {%- assign p = site.data.profile -%}
