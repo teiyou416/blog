@@ -14,7 +14,8 @@ Gemini API
 
 - 知识库是仓库根目录的 `llms.txt`，由 Jekyll 从 `_data`、`_news`、`_publications` 生成，随站点一起部署。后端发现文件变化会自动重读，所以更新简历不需要重启后端。
 - system prompt 只在服务端拼接。浏览器只能发 `user` / `assistant` 两种消息，所以这个接口不能被当成通用的 Gemini 代理。
-- 斜杠命令（`/help`、`/projects` 等）在浏览器里直接回答，不经过后端。
+- `/projects` 和 `/experience` 会作为预设问题发给模型，由它写一段介绍；`/help`、`/contact`、`/clear` 在浏览器里直接处理，不经过后端。
+- 想让 agent 知道页面上没写的细节（比如实习做了什么），在 `_data/profile.yml` 的教育或工作条目、或 `_data/github_projects.yml` 的项目条目里加 `agent_note` 字段。它不显示在页面上，但会进入公开的 `/llms.txt`。
 
 ## 本地开发
 

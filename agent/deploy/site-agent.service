@@ -9,6 +9,8 @@ EnvironmentFile=/etc/site-agent.env
 ExecStart=/opt/site-agent/site-agent
 Restart=on-failure
 RestartSec=3
+# 2 = bad configuration (e.g. no API key); restarting would only loop.
+RestartPreventExitStatus=2
 
 # Runs as a throwaway unprivileged user. It only needs to read the binary and
 # the world-readable llms.txt that nginx already serves.

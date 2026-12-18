@@ -16,6 +16,10 @@ Pages: {{ site.url }}/ (home), {{ site.url }}/projects/ (projects), {{ site.url 
 ## About
 
 {{ p.short_bio | strip_html | strip_newlines | split: " " | join: " " }}
+
+The same in Japanese: {{ p.ja.short_bio | strip_html | strip_newlines | split: " " | join: " " }}
+
+The same in Chinese: {{ p.zh.short_bio | strip_html | strip_newlines | split: " " | join: " " }}
 {% for position in p.positions %}{% if position.name %}
 Also: {{ position.name | strip_html }}.
 {%- endif %}{% endfor %}
@@ -36,12 +40,14 @@ Also: {{ position.name | strip_html }}.
 
 ## Education
 {% for item in p.education %}
-- {{ item.name | strip }}: {{ item.position | replace: '<br/>', ', ' | strip_html | split: " " | join: " " }} ({{ item.date }})
+- {{ item.name | strip }}: {{ item.position | replace: '<br/>', ', ' | strip_html | split: " " | join: " " }} ({{ item.date }}){% if item.agent_note %} {{ item.agent_note }}{% endif %}
+  Japanese: {{ item.ja.name }}, {{ item.ja.position | replace: '<br/>', ', ' | strip_html | split: " " | join: " " }}. Chinese: {{ item.zh.name }}, {{ item.zh.position | replace: '<br/>', ', ' | strip_html | split: " " | join: " " }}.
 {%- endfor %}
 
 ## Work experience
 {% for item in p.experience %}
-- {{ item.name | strip }}: {{ item.position }}{% if item.dept %}, {{ item.dept }}{% endif %} ({{ item.date }})
+- {{ item.name | strip }}: {{ item.position }}{% if item.dept %}, {{ item.dept }}{% endif %} ({{ item.date }}){% if item.agent_note %} {{ item.agent_note }}{% endif %}
+  Japanese: {{ item.ja.name }}, {{ item.ja.position }}. Chinese: {{ item.zh.name }}, {{ item.zh.position }}.
 {%- endfor %}
 
 ## Languages spoken
@@ -58,7 +64,7 @@ Also: {{ position.name | strip_html }}.
 
 ## Projects
 {% for item in site.data.github_projects %}
-- {{ item.name }} [{{ item.tags | join: ", " }}]: {{ item.description }}{% if item.url %} {{ item.url }}{% endif %}
+- {{ item.name }} [{{ item.tags | join: ", " }}]: {{ item.description }}{% if item.url %} {{ item.url }}{% endif %}{% if item.agent_note %} {{ item.agent_note }}{% endif %}
 {%- endfor %}
 
 ## Publications

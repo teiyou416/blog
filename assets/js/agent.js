@@ -1,6 +1,6 @@
 /* Terminal-style agent on the homepage (markup: _includes/widgets/agent_terminal.html).
-   Slash commands are answered locally from the embedded JSON; anything else is sent
-   to the backend in agent/ and streamed back. All output is built with DOM nodes and
+   /help and /contact are answered locally from the embedded JSON; everything else is
+   sent to the backend in agent/ and streamed back. All output is built with DOM nodes and
    textContent, never innerHTML, because it includes model output and visitor input. */
 (function () {
     'use strict';
@@ -33,8 +33,9 @@
 
     var COMMANDS = [
         {name: '/help', description: S.cmd_help, run: showHelp},
-        {name: '/projects', description: S.cmd_projects, run: showProjects},
-        {name: '/experience', description: S.cmd_experience, run: showExperience},
+        // Commands with a prompt are questions in disguise: the model writes the answer.
+        {name: '/projects', description: S.cmd_projects, prompt: S.prompt_projects.replace('[owner]', data.owner)},
+        {name: '/experience', description: S.cmd_experience, prompt: S.prompt_experience.replace('[owner]', data.owner)},
         {name: '/contact', description: S.cmd_contact, run: showContact},
         {name: '/clear', description: S.cmd_clear, run: clear}
     ];
@@ -128,31 +129,6 @@
             return [el('span', 'agent-accent', command.name), el('span', null, command.description)];
         }));
         body.appendChild(el('div', 'agent-dim', S.help_footer));
-    }
-
-    function showProjects() {
-        var body = output();
-        data.projects.forEach(function (project) {
-            var item = el('div');
-            item.appendChild(project.url ? link(project.name, project.url) : el('strong', null, project.name));
-            if (project.description) item.appendChild(document.createTextNode('  ' + project.description));
-            body.appendChild(item);
-        });
-    }
-
-    function showExperience() {
-        var body = output();
-        [[data.labels.education, data.education], [data.labels.experience, data.experience]].forEach(function (group) {
-            if (!group[1].length) return;
-            body.appendChild(el('div', 'agent-accent', group[0]));
-            group[1].forEach(function (item) {
-                var row = el('div');
-                row.appendChild(el('strong', null, item.name));
-                row.appendChild(document.createTextNode('  ' + item.detail));
-                if (item.date) row.appendChild(el('span', 'agent-dim', '  ' + item.date));
-                body.appendChild(row);
-            });
-        });
     }
 
     function showContact() {
@@ -338,7 +314,8 @@
             var command = COMMANDS.filter(function (c) { return c.name === value.toLowerCase(); })[0];
             if (command && command.run === clear) return clear();
             append(el('div', 'agent-user', value));
-            if (command) command.run();
+            if (command && command.prompt) ask(command.prompt);
+            else if (command) command.run();
             else append(el('div', 'agent-dim', S.unknown_command.replace('[cmd]', value)));
             scrollToEnd();
             return;

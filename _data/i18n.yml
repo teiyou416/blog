@@ -51,8 +51,10 @@ en:
     unknown_command: "Unknown command: [cmd]. Type /help for the list."
     help_title: Commands
     cmd_help: Show this list
-    cmd_projects: List projects
-    cmd_experience: Education and work experience
+    cmd_projects: Introduce the projects
+    cmd_experience: Introduce education and work experience
+    prompt_projects: "Introduce [owner]'s projects: what they are and what they have in common."
+    prompt_experience: "Introduce [owner]'s education and work experience, including the research done along the way."
     cmd_contact: Contact links
     cmd_clear: Clear the screen and the conversation
     help_footer: Anything else is sent to the AI as a question.
@@ -108,8 +110,10 @@ ja:
     unknown_command: "不明なコマンド：[cmd]。/help で一覧を表示します。"
     help_title: コマンド
     cmd_help: この一覧を表示
-    cmd_projects: プロジェクト一覧
-    cmd_experience: 学歴と職歴
+    cmd_projects: プロジェクトを紹介
+    cmd_experience: 学歴と職歴を紹介
+    prompt_projects: "[owner]のプロジェクトについて、どんなものか、共通点は何かを紹介してください。"
+    prompt_experience: "[owner]の学歴と職歴を、その間の研究成果も含めて紹介してください。"
     cmd_contact: 連絡先
     cmd_clear: 画面と会話をクリア
     help_footer: それ以外の入力は質問として AI に送信されます。
@@ -165,8 +169,10 @@ zh:
     unknown_command: "未知命令：[cmd]。输入 /help 查看列表。"
     help_title: 命令
     cmd_help: 显示此列表
-    cmd_projects: 项目列表
-    cmd_experience: 教育与工作经历
+    cmd_projects: 介绍个人项目
+    cmd_experience: 介绍教育与工作经历
+    prompt_projects: "介绍一下[owner]的个人项目：分别是什么，有什么共同点。"
+    prompt_experience: "介绍一下[owner]的教育和工作经历，包括期间的研究成果。"
     cmd_contact: 联系方式
     cmd_clear: 清空屏幕和对话
     help_footer: 其他输入会作为问题发送给 AI。

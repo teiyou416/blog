@@ -1,6 +1,8 @@
 # Projects shown on the /projects/ page (left: cover image, right: title + description).
 # Fields: name, url, tags, description, cover (optional; falls back to a generated pattern),
 #         links (optional extra buttons), and per-language overrides under `ja:` / `zh:`.
+#         agent_note (optional): extra facts for the homepage agent. Not shown on the page,
+#         but published in /llms.txt.
 - name: Laya Football
   cover: /assets/images/projects/laya-goal.gif
   cover_fit: cover

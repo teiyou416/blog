@@ -1,7 +1,8 @@
 {% include i18n.html %}
 {%- comment -%}
-Terminal-style agent above "About me". Slash commands are answered in the browser from
-the JSON below; free-form questions go to the backend in agent/ (see agent/README.md).
+Terminal-style agent above "About me". Questions, and the /projects and /experience
+commands, are answered by the backend in agent/ (see agent/README.md); /help and /contact
+are answered in the browser from the JSON below.
 Behaviour lives in assets/js/agent.js, styles in assets/css/agent.css.
 {%- endcomment -%}
 {%- assign p = site.data.profile -%}
@@ -30,23 +31,7 @@ Behaviour lives in assets/js/agent.js, styles in assets/css/agent.css.
     <script type="application/json" class="agent-data">
     {
         "strings": {{ a | jsonify }},
-        "labels": {"education": {{ t.education | jsonify }}, "experience": {{ t.experience | jsonify }}},
-        "projects": [
-            {%- for item in site.data.github_projects -%}
-            {"name": {{ item.name | jsonify }}, "url": {{ item.url | jsonify }}, "description": {{ item[lang].description | default: item.description | strip_html | jsonify }}}{% unless forloop.last %},{% endunless %}
-            {%- endfor -%}
-        ],
-        "education": [
-            {%- for item in p.education -%}
-            {%- assign position = item[lang].position | default: item.position -%}
-            {"name": {{ item[lang].name | default: item.name | strip | jsonify }}, "detail": {{ position | replace: '<br/>', ' · ' | strip_html | split: ' ' | join: ' ' | jsonify }}, "date": {{ item[lang].date | default: item.date | jsonify }}}{% unless forloop.last %},{% endunless %}
-            {%- endfor -%}
-        ],
-        "experience": [
-            {%- for item in p.experience -%}
-            {"name": {{ item[lang].name | default: item.name | strip | jsonify }}, "detail": {{ item[lang].position | default: item.position | strip_html | jsonify }}, "date": {{ item[lang].date | default: item.date | jsonify }}}{% unless forloop.last %},{% endunless %}
-            {%- endfor -%}
-        ],
+        "owner": {{ owner | jsonify }},
         "contact": [
             {%- if p.email -%}{"label": {{ a.email | jsonify }}, "text": {{ p.email | replace: '@', '(at)' | jsonify }}, "url": {{ p.email | prepend: 'mailto:' | jsonify }}}{%- endif -%}
             {%- if p.github -%},{"label": "GitHub", "text": {{ p.github | strip | prepend: 'github.com/' | jsonify }}, "url": {{ p.github | strip | prepend: 'https://github.com/' | jsonify }}}{%- endif -%}
