@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <script src="{{ '/assets/js/common.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/classic.js' | relative_url }}"></script>
-{% if site.agent.enabled and page.ref == 'home' %}<script type="module" src="{{ '/assets/js/termfolio.js' | relative_url }}"></script>{% endif %}
+{% if site.agent.enabled and page.ref == 'home' %}<script type="module" src="https://cdn.jsdelivr.net/gh/teiyou416/termfolio@0.2/widget/termfolio.js"></script>{% endif %}
 <script src="{{ '/assets/js/bubble_visual_hash.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/semantic_scholar_citation_count.js' | relative_url }}"></script>
 {% if page.layout == 'blog_post' %}

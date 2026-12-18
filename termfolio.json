@@ -1,0 +1,30 @@
+---
+layout: null
+permalink: /termfolio.json
+---
+{%- comment -%}
+Settings of the homepage agent (https://github.com/teiyou416/termfolio). The widget reads
+this file in the browser; the backend reads its "notes": facts that are not on the pages
+but that visitors may ask about. This file is public.
+
+The notes are collected from the `agent_note` fields in _data/profile.yml and
+_data/github_projects.yml, so add facts there, next to the entry they belong to.
+{%- endcomment -%}
+{%- assign p = site.data.profile -%}
+{%- assign notes = "" | split: "" -%}
+{%- capture note -%}The site owner's name is {{ p.navbar_name }} in English, {{ p.zh.navbar_name }} in Chinese and {{ p.ja.navbar_name }} in Japanese. Never translate or transliterate the name in any other way.{%- endcapture -%}
+{%- assign notes = notes | push: note -%}
+{%- for item in p.education -%}{%- if item.agent_note -%}
+{%- capture note -%}{{ item.name | strip }} ({{ item.date }}): {{ item.agent_note | strip }}{%- endcapture -%}{%- assign notes = notes | push: note -%}
+{%- endif -%}{%- endfor -%}
+{%- for item in p.experience -%}{%- if item.agent_note -%}
+{%- capture note -%}{{ item.name | strip }} ({{ item.date }}): {{ item.agent_note | strip }}{%- endcapture -%}{%- assign notes = notes | push: note -%}
+{%- endif -%}{%- endfor -%}
+{%- for item in site.data.github_projects -%}{%- if item.agent_note -%}
+{%- capture note -%}Project {{ item.name | strip }}: {{ item.agent_note | strip }}{%- endcapture -%}{%- assign notes = notes | push: note -%}
+{%- endif -%}{%- endfor -%}
+{
+    "endpoint": {{ site.agent.endpoint | jsonify }},
+    "name": {{ site.agent.name | jsonify }},
+    "notes": {{ notes | jsonify }}
+}

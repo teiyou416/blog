@@ -130,7 +130,7 @@ experience:
    dept: Global Ad Division, Core Platform Section
    position: Application Engineer
    date: Aug. 2026 - Oct. 2026
-   # Not shown on the page: extra facts the homepage agent may use (goes into /llms.txt, which is public).
+   # Not shown on the page: extra facts the homepage agent may use (goes into /termfolio.json, which is public).
    agent_note: >-
      A summer internship of about a month and a half. Built a RAG-based chatbot that lets employees
      ask technical questions, quickly finds the relevant internal technical documents and has the AI

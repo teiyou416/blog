@@ -46,10 +46,10 @@ collections:
 
 # Homepage agent (the terminal above "About me"), built with termfolio:
 # https://github.com/teiyou416/termfolio
-# `endpoint` is used in production builds (same origin, proxied by nginx);
-# `dev_endpoint` is used by `jekyll serve` together with `npm start` in termfolio's server/.
+# `endpoint` is the backend, a Cloudflare Worker made with termfolio's Deploy to Cloudflare
+# button. It only answers pages served from https://teiyou416.ninja, so questions fail
+# under `jekyll serve`. These values are published in /termfolio.json.
 agent:
   enabled: true
   name: CY Agent
-  endpoint: /api/chat
-  dev_endpoint: http://localhost:8787/api/chat
+  endpoint: https://termfolio-ninja.teiyou416.workers.dev/api/chat
