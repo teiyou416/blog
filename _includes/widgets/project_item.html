@@ -2,14 +2,16 @@
 {% assign description = item[lang].description | default: item.description %}
 <article class="classic-publication {% if include.hide_bottom_border %}classic-publication-last{% endif %}">
     <div class="classic-publication-cover">
-        {% if item.cover %}<img src="{{ item.cover | relative_url }}" alt="Cover for {{ item.name | escape }}" loading="lazy" class="classic-research-cover">{% else %}<svg class="bubble-visual-hash classic-visual-hash" data-bubble-visual-hash="{{ item.name | strip_html | escape }}" viewBox="0 0 150 100" width="150" height="100" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect width="150" height="100" fill="#dfdfdf"></rect><path d="M0 20H150M0 40H150M0 60H150M0 80H150M30 0V100M60 0V100M90 0V100M120 0V100" fill="none" stroke="#c0c0c0"></path></svg>{% endif %}
+        {% if item.cover %}<img src="{{ item.cover | relative_url }}" alt="Cover for {{ item.name | escape }}" loading="lazy" class="classic-research-cover classic-project-cover{% if item.cover_fit == 'cover' %} classic-project-cover-fill{% endif %}"{% if item.cover_bg %} style="background-color: {{ item.cover_bg }}"{% endif %}>{% else %}<svg class="bubble-visual-hash classic-visual-hash" data-bubble-visual-hash="{{ item.name | strip_html | escape }}" viewBox="0 0 150 100" width="150" height="100" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><rect width="150" height="100" fill="#dfdfdf"></rect><path d="M0 20H150M0 40H150M0 60H150M0 80H150M30 0V100M60 0V100M90 0V100M120 0V100" fill="none" stroke="#c0c0c0"></path></svg>{% endif %}
     </div>
     <div class="classic-publication-content">
         <h3>{{ item.name }}{% for tag in item.tags %} <span class="classic-project-tag">{{ tag }}</span>{% endfor %}</h3>
         <div class="classic-publication-abstract">{{ description }}</div>
+        {% if item.url or item.links %}
         <div class="classic-publication-links">
-            <a class="classic-button" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{% if item.url contains 'github.com' %}<i class="fab fa-github" aria-hidden="true"></i> GitHub{% else %}<i class="fas fa-globe" aria-hidden="true"></i> {{ t.visit_site }}{% endif %}</a>
+            {% if item.url %}<a class="classic-button" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{% if item.url contains 'github.com' %}<i class="fab fa-github" aria-hidden="true"></i> GitHub{% else %}<i class="fas fa-globe" aria-hidden="true"></i> {{ t.visit_site }}{% endif %}</a>{% endif %}
             {% for link in item.links %}<a class="classic-button" href="{{ link[1] }}" target="_blank" rel="noopener noreferrer">{{ link[0] }}</a>{% endfor %}
         </div>
+        {% endif %}
     </div>
 </article>

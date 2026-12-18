@@ -8,6 +8,7 @@
 <link rel="preload" href="{{ '/assets/fonts/classic/w95fa.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+">
 <link rel="stylesheet" href="{{ '/assets/css/global.css' | relative_url }}">
+{% if site.agent.enabled and page.ref == 'home' %}<link rel="stylesheet" href="{{ '/assets/css/agent.css' | relative_url }}">{% endif %}
 {% if page.layout == 'blog_post' %}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" crossorigin="anonymous">
 <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">

@@ -1,0 +1,10 @@
+# Restarts the agent whenever CI uploads a new binary, so the deploy user needs
+# no sudo rights. Pairs with site-agent-restart.service.
+[Unit]
+Description=Watch the homepage agent binary for new deploys
+
+[Path]
+PathChanged=/opt/site-agent/site-agent
+
+[Install]
+WantedBy=multi-user.target

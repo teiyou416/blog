@@ -1,11 +1,23 @@
 # Personal projects shown next to Language in the homepage background section.
+# Same order as the /projects/ page. `url` is optional (no link is rendered without it).
 # Optional: add `description:` (English) and `ja:` / `zh:` keys with `description:` to show a line of text.
+- name: Laya Football
+  tags: [Agent, Game]
+- name: Graze
+  url: https://github.com/teiyou416/Graze
+  tags: [Agent, TypeScript]
+- name: herdr-agent-logos
+  url: https://github.com/teiyou416/herdr-agent-logos
+  tags: [Shell, Terminal]
+- name: mogumogu
+  url: https://mogumogu.teiyou416.ninja/login
+  tags: [Agent, Web Application]
+- name: ABC Harness
+  url: https://github.com/teiyou416/abc-harness
+  tags: [Agent, Harness]
+- name: simblock_go
+  url: https://github.com/teiyou416/simblock_go
+  tags: [Blockchain, Go]
 - name: hackmd.vim
   url: https://github.com/teiyou416/hackmd.vim
   tags: [Vim Plugin]
-- name: ABC Harness
-  url: https://github.com/teiyou416/abc-harness
-  tags: [AGENT, Harness]
-- name: mogumogu
-  url: https://mogumogu.teiyou416.ninja/login
-  tags: [AGENT, Web Application]

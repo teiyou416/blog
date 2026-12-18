@@ -1,0 +1,128 @@
+@charset "utf-8";
+/* Terminal-style agent on the homepage: a Win9x "MS-DOS Prompt" window with a
+   coding-agent TUI inside. Markup: _includes/widgets/agent_terminal.html. */
+.agent-window {
+    --agent-bg: #0c0c0c;
+    --agent-text: #d0d0d0;
+    --agent-dim: #8a8a8a;
+    --agent-accent: #e08a5b;
+    --agent-user: #ffffff;
+    --agent-link: #7fb4ff;
+    --agent-error: #ff7b72;
+    margin: 0 0 28px;
+    padding: 3px;
+    background: var(--classic-silver, #c0c0c0);
+    border: 2px solid;
+    border-color: #fff #111 #111 #fff;
+    box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+}
+.agent-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 4px 3px 8px;
+    color: #fff;
+    background: linear-gradient(90deg, #000080, #1084d0);
+    font-weight: 700;
+    line-height: 1.3;
+}
+.agent-titlebar-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-titlebar-controls { display: flex; gap: 2px; flex: 0 0 auto; }
+.agent-titlebar-controls span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 18px;
+    color: #111;
+    background: var(--classic-silver, #c0c0c0);
+    border: 1px solid;
+    border-color: #fff #111 #111 #fff;
+    box-shadow: inset -1px -1px #808080;
+    font-size: 12px;
+    line-height: 1;
+}
+.agent-screen {
+    position: relative;
+    margin-top: 3px;
+    padding: 10px 12px 8px;
+    color: var(--agent-text);
+    background: var(--agent-bg);
+    border: 2px solid;
+    border-color: #808080 #fff #fff #808080;
+    font: 400 14px/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+    cursor: text;
+}
+.agent-window ::selection { color: #000; background: #c0c0c0; }
+.agent-log {
+    max-height: 5.5em;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #555 var(--agent-bg);
+    outline-offset: 2px;
+}
+.agent-window.is-open .agent-log { max-height: 320px; }
+.agent-log > * + * { margin-top: 8px; }
+.agent-welcome { display: inline-block; max-width: 100%; padding: 4px 12px; border: 1px solid var(--agent-accent); }
+.agent-accent { color: var(--agent-accent); }
+.agent-dim { color: var(--agent-dim); }
+.agent-user { color: var(--agent-user); }
+/* Only typed questions and model answers keep their line breaks. */
+.agent-user, .agent-answer { white-space: pre-wrap; }
+.agent-user::before { content: "> "; color: var(--agent-dim); }
+/* Tool lines and answers share the "● text" shape of a coding agent's transcript. */
+.agent-tool, .agent-answer, .agent-output { display: grid; grid-template-columns: 2ch minmax(0, 1fr); }
+.agent-tool::before, .agent-answer::before, .agent-output::before { content: "●"; }
+.agent-tool::before { color: #5fb760; }
+.agent-answer::before { color: var(--agent-text); }
+.agent-output::before { color: var(--agent-accent); }
+.agent-answer.is-error { color: var(--agent-error); }
+.agent-answer.is-error::before { color: var(--agent-error); }
+.agent-status { color: var(--agent-accent); }
+.agent-status .agent-dim { margin-left: 1ch; }
+.agent-window .agent-log a { color: var(--agent-link); }
+.agent-window .agent-log a:visited { color: var(--agent-link); }
+.agent-window .agent-log strong { color: var(--agent-user); font-weight: 700; }
+.agent-window .agent-log code { color: var(--agent-accent); font: inherit; }
+.agent-table { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 2ch; }
+.agent-prompt {
+    display: flex;
+    align-items: center;
+    gap: 1ch;
+    margin: 10px 0 0;
+    padding: 5px 10px;
+    border: 1px solid #5a5a5a;
+}
+.agent-prompt:focus-within { border-color: var(--agent-text); }
+.agent-prompt-mark { color: var(--agent-dim); }
+.agent-window .agent-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0;
+    color: var(--agent-user);
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font: inherit;
+    caret-color: var(--agent-accent);
+    cursor: text;
+}
+.agent-input::placeholder { color: #6e6e6e; opacity: 1; }
+.agent-hint { margin-top: 4px; padding: 0 2px; font-size: 13px; }
+.agent-menu { list-style: none; margin: 8px 0 0; padding: 0; }
+.agent-menu li { display: grid; grid-template-columns: 14ch minmax(0, 1fr); padding: 0 10px; color: var(--agent-dim); cursor: pointer; }
+.agent-menu li[aria-selected="true"] { color: var(--agent-accent); }
+@media (max-width: 767px) {
+    .agent-window { margin-bottom: 22px; }
+    .agent-screen { padding: 8px 8px 6px; font-size: 13px; }
+    .agent-window.is-open .agent-log { max-height: 260px; }
+    .agent-menu li { grid-template-columns: 12ch minmax(0, 1fr); }
+}
+/* 16px keeps iOS from zooming the page when the input gets focus. */
+@media (pointer: coarse) {
+    .agent-window .agent-input { font-size: 16px; }
+}
+@media print {
+    .agent-window { display: none; }
+}

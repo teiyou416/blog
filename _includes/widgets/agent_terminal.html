@@ -1,0 +1,57 @@
+{% include i18n.html %}
+{%- comment -%}
+Terminal-style agent above "About me". Slash commands are answered in the browser from
+the JSON below; free-form questions go to the backend in agent/ (see agent/README.md).
+Behaviour lives in assets/js/agent.js, styles in assets/css/agent.css.
+{%- endcomment -%}
+{%- assign p = site.data.profile -%}
+{%- assign a = t.agent -%}
+{%- assign owner = profile_t.navbar_name | default: p.navbar_name -%}
+{%- if jekyll.environment == 'production' -%}{%- assign agent_endpoint = site.agent.endpoint -%}{%- else -%}{%- assign agent_endpoint = site.agent.dev_endpoint -%}{%- endif -%}
+<div class="agent-window" id="agent" data-endpoint="{{ agent_endpoint }}" data-lang="{{ lang }}" data-max-input="500">
+    <div class="agent-titlebar">
+        <span class="agent-titlebar-text">{{ a.window_title | replace: '[name]', site.agent.name | escape }}</span>
+        <span class="agent-titlebar-controls" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+    </div>
+    <div class="agent-screen">
+        <div class="agent-log" role="log" aria-live="polite" tabindex="0">
+            <div class="agent-welcome">
+                <div><span class="agent-accent">✻</span> {{ a.welcome | replace: '[name]', site.agent.name | escape }}</div>
+                <div class="agent-dim">{{ a.intro | replace: '[owner]', owner | escape }}</div>
+            </div>
+        </div>
+        <ul class="agent-menu" role="listbox" hidden></ul>
+        <form class="agent-prompt" autocomplete="off">
+            <span class="agent-prompt-mark" aria-hidden="true">&gt;</span>
+            <input class="agent-input" type="text" maxlength="500" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="{{ a.placeholder | escape }}" aria-label="{{ a.input_label | escape }}">
+        </form>
+        <div class="agent-hint agent-dim">{{ a.hint | escape }}</div>
+    </div>
+    <script type="application/json" class="agent-data">
+    {
+        "strings": {{ a | jsonify }},
+        "labels": {"education": {{ t.education | jsonify }}, "experience": {{ t.experience | jsonify }}},
+        "projects": [
+            {%- for item in site.data.github_projects -%}
+            {"name": {{ item.name | jsonify }}, "url": {{ item.url | jsonify }}, "description": {{ item[lang].description | default: item.description | strip_html | jsonify }}}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+        ],
+        "education": [
+            {%- for item in p.education -%}
+            {%- assign position = item[lang].position | default: item.position -%}
+            {"name": {{ item[lang].name | default: item.name | strip | jsonify }}, "detail": {{ position | replace: '<br/>', ' · ' | strip_html | split: ' ' | join: ' ' | jsonify }}, "date": {{ item[lang].date | default: item.date | jsonify }}}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+        ],
+        "experience": [
+            {%- for item in p.experience -%}
+            {"name": {{ item[lang].name | default: item.name | strip | jsonify }}, "detail": {{ item[lang].position | default: item.position | strip_html | jsonify }}, "date": {{ item[lang].date | default: item.date | jsonify }}}{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+        ],
+        "contact": [
+            {%- if p.email -%}{"label": {{ a.email | jsonify }}, "text": {{ p.email | replace: '@', '(at)' | jsonify }}, "url": {{ p.email | prepend: 'mailto:' | jsonify }}}{%- endif -%}
+            {%- if p.github -%},{"label": "GitHub", "text": {{ p.github | strip | prepend: 'github.com/' | jsonify }}, "url": {{ p.github | strip | prepend: 'https://github.com/' | jsonify }}}{%- endif -%}
+            {%- if p.linkedin -%},{"label": "LinkedIn", "text": {{ p.linkedin | strip | prepend: 'linkedin.com/in/' | jsonify }}, "url": {{ p.linkedin | strip | prepend: 'https://www.linkedin.com/in/' | jsonify }}}{%- endif -%}
+        ]
+    }
+    </script>
+</div>

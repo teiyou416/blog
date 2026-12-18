@@ -10,3 +10,6 @@ Gemfile.lock
 .DS_Store
 
 *.swp
+
+# Homepage agent binary (built by CI or `go build` in agent/)
+agent/site-agent

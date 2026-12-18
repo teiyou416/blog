@@ -24,6 +24,7 @@ markdown: kramdown
 # to override the default setting.
 exclude:
   - _design
+  - agent
   - scripts
   - README.md
   - .bundle
@@ -43,3 +44,12 @@ collections:
   - news
   - showcase
   - posts
+
+# Homepage agent (the terminal above "About me"). The backend lives in agent/.
+# `endpoint` is used in production builds (same origin, proxied by nginx);
+# `dev_endpoint` is used by `jekyll serve` together with `go run ./agent`.
+agent:
+  enabled: true
+  name: CY Agent
+  endpoint: /api/chat
+  dev_endpoint: http://localhost:8787/api/chat

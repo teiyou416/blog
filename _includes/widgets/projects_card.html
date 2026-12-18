@@ -3,7 +3,7 @@
     <h2>{{ t.projects }}</h2>
     <ul class="classic-project-list">
         {% for project in site.data.projects %}{% assign description = project[lang].description | default: project.description %}<li>
-            <div class="classic-project-title"><a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{% if project.url contains 'github.com' %}<i class="fab fa-github" aria-hidden="true"></i> {% else %}<i class="fas fa-globe" aria-hidden="true"></i> {% endif %}{{ project.name }}</a>{% for tag in project.tags %} <span class="classic-project-tag">{{ tag }}</span>{% endfor %}</div>
+            <div class="classic-project-title">{% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{% if project.url contains 'github.com' %}<i class="fab fa-github" aria-hidden="true"></i> {% else %}<i class="fas fa-globe" aria-hidden="true"></i> {% endif %}{{ project.name }}</a>{% else %}<i class="fas fa-flask" aria-hidden="true"></i> {{ project.name }}{% endif %}{% for tag in project.tags %} <span class="classic-project-tag">{{ tag }}</span>{% endfor %}</div>
             {% if description %}<div class="classic-project-description">{{ description }}</div>{% endif %}
         </li>{% endfor %}
     </ul>

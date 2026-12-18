@@ -1,0 +1,6 @@
+[Unit]
+Description=Restart the homepage agent after a new binary was deployed
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl restart site-agent.service

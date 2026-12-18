@@ -5,6 +5,8 @@
     </aside>
     <div class="classic-document classic-home-document">
 
+        {% if site.agent.enabled %}{% include widgets/agent_terminal.html %}{% endif %}
+
         {% include widgets/profile_card_bio_only.html %}
 
         <!-- Debugging widgets -->

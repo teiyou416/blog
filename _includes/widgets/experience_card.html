@@ -1,5 +1,6 @@
 {% include i18n.html %}
-<section id="experience" class="classic-section" aria-label="{{ t.background }}">
+<section id="experience" class="classic-section" aria-labelledby="background-heading">
+    <h2 id="background-heading" class="classic-section-heading"><img class="classic-icon" src="{{ '/assets/images/classic/icons/32/directory_open_file_mydocs-0.png' | relative_url }}" alt="" width="32" height="32">{{ t.background }}</h2>
     <div class="classic-background-grid">
         {% assign groups = "education,experience,language,awards" | split: "," %}
         {% for key in groups %}

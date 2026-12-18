@@ -25,7 +25,7 @@ wechat_prompt: >-
 linkedin: ヨウ-程-158360361
 # orcid: 0000-0000-0000-0000
 
-short_bio_text_justify: true
+short_bio_text_justify: false
 short_bio: >- 
   <p>
    Hi, my name is CHENG YE(程烨，程ヨウ). I am now a first year master student at the <a href="https://www.kyoto-u.ac.jp">Kyoto University</a>, where I conduct research 
@@ -39,7 +39,7 @@ short_bio: >-
    I am passionate about developing AI agents and agent applications, and I enjoy contributing pull requests to open-source projects.
    I am also interested in climbing, football, and working out.
    </p>
-  <p><strong>Currently, I am looking for a winter internship. If you are interested, please feel free to contact me.</strong></p>
+  <p class="classic-callout"><strong>Currently, I am looking for a winter internship. If you are interested, please feel free to contact me.</strong></p>
 portrait_url: /assets/images/photos/cy.jpeg
 
 # Translations of the fields above. Anything missing here falls back to the English value.
@@ -61,7 +61,7 @@ ja:
      AI エージェントおよびエージェントアプリケーションの開発に熱心に取り組んでおり、オープンソースプロジェクトへの PR による貢献も積極的に行っています。
      趣味はクライミング、サッカー、筋トレです。
     </p>
-    <p><strong>現在、冬季インターンシップの機会を探しています。ご興味をお持ちの方は、お気軽にご連絡ください。</strong></p>
+    <p class="classic-callout"><strong>現在、冬季インターンシップの機会を探しています。ご興味をお持ちの方は、お気軽にご連絡ください。</strong></p>
 zh:
   primary_name: "程烨"
   secondary_name: "CHENG YE"
@@ -80,7 +80,7 @@ zh:
      我热心于 AGENT 以及 AGENT Application 的开发，并且热衷于为一些开源项目贡献 PR。
      业余时间喜欢攀岩、足球和健身。
     </p>
-    <p><strong>我目前正在寻找冬季实习机会，如有兴趣，欢迎与我联系。</strong></p>
+    <p class="classic-callout"><strong>我目前正在寻找冬季实习机会，如有兴趣，欢迎与我联系。</strong></p>
 
 education:
 - name: Kyoto University 
